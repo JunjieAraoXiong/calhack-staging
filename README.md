@@ -1,8 +1,28 @@
-# Travel Personal Agent — Cal Hacks Project
+# Travel Personal Agent
 
-Active design: a persistent travel assistant that coordinates an existing airport transfer and hotel booking after a flight delay. Earlier product exploration, deployment plans, sponsor research, and evaluation protocols remain available as reference.
+A persistent travel-assistant demo that coordinates an existing airport transfer
+and hotel booking after a flight delay. Built with React, TypeScript, and Convex
+for Cal Hacks.
 
-**Status:** the scoped local implementation is complete and verified: 51 automated tests, live-model provider-backed execution, fault scenarios, browser flow, and backend restart recovery. See the [verification report](docs/verification-report.md) for evidence and limits. Bookings and payments remain controlled simulations.
+[Run locally](#run-locally) · [Demo script](docs/demo-script.md) ·
+[System design](docs/16-travel-agent-system-design.md) ·
+[Verification report](docs/verification-report.md)
+
+## What the demo does
+
+- Imports supplied synthetic confirmations and tracks a trip scenario
+- Responds to flight delays using a persistent controller and controlled providers
+- Exposes provider evidence, scenario controls, and failure/recovery cases in the UI
+- Preserves backend state across restarts, with a bounded lease for resuming work
+
+**Status:** a local prototype with recorded verification covering 51 automated
+tests, live-model execution, fault scenarios, browser flow, and backend restart
+recovery. See the [verification report](docs/verification-report.md) for the
+recorded evidence and its limits.
+
+Bookings, payments, flight events, and hotel rules are simulations. This fixture
+has no production authentication or commercial supplier integration and should
+run on loopback. A live model call does not make the provider integrations real.
 
 ## Run locally
 
@@ -20,6 +40,8 @@ npm run dev
 ```
 
 Open the printed local Vite URL. Create a scenario, load the supplied synthetic confirmations, import them, and inject a flight delay. Each reset creates a separate scenario; previous provider evidence remains intact. Closing the UI does not stop Convex work. Stopping the local backend does stop execution until it is restarted.
+
+## Checks and verification
 
 ```sh
 npm run typecheck
@@ -55,7 +77,14 @@ See the [three-minute demo script](docs/demo-script.md), [acceptance evidence](a
 
 The demo uses synthetic flight events, inventory, payments, and hotel rules. A real model call does not turn these into commercial integrations. Public deployment, real purchases, hotel messages, and production flight feeds are outside this project milestone.
 
-## Start here
+## Documentation
+
+The active design and demo are linked above. The wider design package and earlier
+research remain available here.
+
+<details>
+<summary>Design documents and research</summary>
+
 
 - [Active travel system design](docs/16-travel-agent-system-design.md) — authoritative architecture, domain contracts, finite fixture, and acceptance criteria.
 - [Runnable /goal prompt](docs/prompts/travel-agent-goal.md) — copy into an implementation chat in this repository to build and verify the scoped product.
@@ -83,6 +112,9 @@ The demo uses synthetic flight events, inventory, payments, and hotel rules. A r
 
 The [original shopping design](docs/01-product-and-research-thesis.md) and the candidates above remain research history. The travel implementation reuses their persistent-state and verified-execution principles. Convex is the selected design foundation; the mandatory demo path uses server adapters to controlled providers, with WebMCP an optional separately verified adapter.
 
+
+</details>
+
 ## Repository layout
 
 - `docs/` — current English architecture, product, evaluation, and delivery documents.
@@ -98,3 +130,4 @@ The [original shopping design](docs/01-product-and-research-thesis.md) and the c
 - `tests/`, `scripts/`, `artifacts/` — automated checks, running-backend acceptance probes, and recorded results.
 
 Consult the [source register](docs/10-sources-and-evidence.md) for evidence boundaries. Proposed capabilities, planned experiments, and unconfirmed sponsor requirements are labeled throughout the documents.
+
